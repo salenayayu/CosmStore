@@ -1,0 +1,184 @@
+@"
+# ===========================================
+# Maven
+# ===========================================
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/tmp
+.mvn/wrapper/
+
+# ===========================================
+# IDE
+# ===========================================
+.idea/
+*.iws
+*.iml
+*.ipr
+*.swp
+*.swo
+*~
+.nb-gradle/
+
+# Eclipse
+.settings/
+.classpath
+.project
+.metadata
+bin/
+tmp/
+*.tmp
+*.bak
+*.swp
+*~.nib
+local.properties
+.loadpath
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+# VS Code
+.vscode/
+
+# ===========================================
+# Operating Systems
+# ===========================================
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Linux
+*~
+
+# ===========================================
+# Logs
+# ===========================================
+*.log
+logs/
+*.logs
+*.pid
+*.seed
+*.pid.lock
+
+# ===========================================
+# Database
+# ===========================================
+*.db
+*.sqlite
+*.h2.db
+*.mv.db
+*.mdb
+
+# ===========================================
+# Application Servers
+# ===========================================
+glassfish/
+payara/
+wildfly/
+tomcat/
+
+# ===========================================
+# Build Tools
+# ===========================================
+.gradle/
+build/
+out/
+dist/
+
+# ===========================================
+# Dependency Management
+# ===========================================
+**/node_modules/
+jspm_packages/
+
+# ===========================================
+# Environment Variables
+# ===========================================
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# ===========================================
+# Temporary Files
+# ===========================================
+*.tmp
+*.temp
+*.orig
+*.rej
+*.bak
+
+# ===========================================
+# Package Files
+# ===========================================
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# ===========================================
+# IDE specific (IntelliJ IDEA)
+# ===========================================
+# User-specific stuff
+.idea/**/workspace.xml
+.idea/**/tasks.xml
+.idea/**/usage.statistics.xml
+.idea/**/dictionaries
+.idea/**/shelf
+
+# Generated files
+.idea/**/contentModel.xml
+
+# Sensitive or high-churn files
+.idea/**/dataSources/
+.idea/**/dataSources.ids
+.idea/**/dataSources.local.xml
+.idea/**/sqlDataSources.xml
+.idea/**/dynamic.xml
+.idea/**/uiDesigner.xml
+.idea/**/dbnavigator.xml
+
+# Gradle
+.idea/**/gradle.xml
+.idea/**/libraries
+
+# File-based project format
+*.iws
+
+# Java
+*.class
+
+# Mobile Tools for Java (J2ME)
+.mtj.tmp/
+
+# ===========================================
+# Application Specific
+# ===========================================
+# GlassFish
+glassfish/domains/
+glassfish/nodes/
+
+# Database connection properties
+**/application.properties
+**/application.yml
+**/bootstrap.properties
+**/bootstrap.yml
+"@ | Out-File -FilePath ".gitignore" -Encoding UTF8
