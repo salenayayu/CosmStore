@@ -1,0 +1,7 @@
+com\example\dao\ProductDAO.class
+com\example\entity\Brand.class
+com\example\entity\Category.class
+com\example\bean\ProductBean.class
+com\example\dao\BrandDAO.class
+com\example\entity\Product.class
+com\example\dao\CategoryDAO.class

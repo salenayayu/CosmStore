@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:f="http://java.sun.com/jsf/core">
+<h:head>
+    <title>Управление товарами, брендами и категориями</title>
+</h:head>
+<h:body>
+    <h1>Управление товарами</h1>
+
+    <!-- Форма добавления товара -->
+    <h:form id="addProductForm">
+        <h:commandButton value="Добавить новый товар" action="#{productBean.addNewProduct}" update=":editProductForm"/>
+    </h:form>
+
+    <!-- Таблица товаров -->
+    <h:form id="productTableForm">
+        <h:dataTable id="productTable" value="#{productBean.products}" var="p" border="1">
+            <h:column>
+                <f:facet name="header">ID</f:facet>
+                #{p.id}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Название</f:facet>
+                #{p.name}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Цена</f:facet>
+                #{p.price}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Кол-во</f:facet>
+                #{p.quantity}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Бренд</f:facet>
+                #{p.brand.name}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Категория</f:facet>
+                #{p.category.name}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Действия</f:facet>
+                <h:commandButton value="Редактировать"
+                                 action="#{productBean.setSelectedProduct(p)}"
+                                 update=":editProductForm"/>
+            </h:column>
+        </h:dataTable>
+    </h:form>
+
+    <!-- Форма редактирования/добавления товара -->
+    <h:form id="editProductForm">
+        <h:panelGrid columns="2">
+            <h:outputLabel value="Название:"/>
+            <h:inputText value="#{productBean.selectedProduct.name}"/>
+
+            <h:outputLabel value="Цена:"/>
+            <h:inputText value="#{productBean.selectedProduct.price}"/>
+
+            <h:outputLabel value="Кол-во:"/>
+            <h:inputText value="#{productBean.selectedProduct.quantity}"/>
+
+            <h:outputLabel value="Бренд:"/>
+            <h:selectOneMenu value="#{productBean.selectedProduct.brand}">
+                <f:selectItems value="#{productBean.brands}" var="brand" itemValue="#{brand}" itemLabel="#{brand.name}"/>
+            </h:selectOneMenu>
+
+            <h:outputLabel value="Категория:"/>
+            <h:selectOneMenu value="#{productBean.selectedProduct.category}">
+                <f:selectItems value="#{productBean.categories}" var="cat" itemValue="#{cat}" itemLabel="#{cat.name}"/>
+            </h:selectOneMenu>
+
+            <h:commandButton value="Сохранить" action="#{productBean.saveProduct}" update="@form, :productTableForm, :brandTableForm, :categoryTableForm"/>
+            <h:commandButton value="Удалить" action="#{productBean.deleteProduct}" update="@form, :productTableForm, :brandTableForm, :categoryTableForm"/>
+        </h:panelGrid>
+    </h:form>
+
+    <hr/>
+
+    <h1>Управление брендами</h1>
+
+    <!-- Форма добавления бренда -->
+    <h:form id="addBrandForm">
+        <h:commandButton value="Добавить новый бренд" action="#{productBean.addNewBrand}" update=":editBrandForm"/>
+    </h:form>
+
+    <!-- Таблица брендов -->
+    <h:form id="brandTableForm">
+        <h:dataTable id="brandTable" value="#{productBean.brands}" var="b" border="1">
+            <h:column>
+                <f:facet name="header">ID</f:facet>
+                #{b.id}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Название</f:facet>
+                #{b.name}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Описание</f:facet>
+                #{b.description}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Страна</f:facet>
+                #{b.country}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Действия</f:facet>
+                <h:commandButton value="Редактировать"
+                                 action="#{productBean.setSelectedBrand(b)}"
+                                 update=":editBrandForm"/>
+            </h:column>
+        </h:dataTable>
+    </h:form>
+
+    <!-- Форма редактирования/добавления бренда -->
+    <h:form id="editBrandForm">
+        <h:panelGrid columns="2">
+            <h:outputLabel value="Название:"/>
+            <h:inputText value="#{productBean.selectedBrand.name}"/>
+
+            <h:outputLabel value="Описание:"/>
+            <h:inputText value="#{productBean.selectedBrand.description}"/>
+
+            <h:outputLabel value="Страна:"/>
+            <h:inputText value="#{productBean.selectedBrand.country}"/>
+
+            <h:commandButton value="Сохранить" action="#{productBean.saveBrand}" update="@form, :brandTableForm, :productTableForm, :categoryTableForm"/>
+            <h:commandButton value="Удалить" action="#{productBean.deleteBrand}" update="@form, :brandTableForm, :productTableForm, :categoryTableForm"/>
+        </h:panelGrid>
+    </h:form>
+
+    <hr/>
+
+    <h1>Управление категориями</h1>
+
+    <!-- Форма добавления категории -->
+    <h:form id="addCategoryForm">
+        <h:commandButton value="Добавить новую категорию" action="#{productBean.addNewCategory}" update=":editCategoryForm"/>
+    </h:form>
+
+    <!-- Таблица категорий -->
+    <h:form id="categoryTableForm">
+        <h:dataTable id="categoryTable" value="#{productBean.categories}" var="c" border="1">
+            <h:column>
+                <f:facet name="header">ID</f:facet>
+                #{c.id}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Название</f:facet>
+                #{c.name}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Описание</f:facet>
+                #{c.description}
+            </h:column>
+            <h:column>
+                <f:facet name="header">Действия</f:facet>
+                <h:commandButton value="Редактировать"
+                                 action="#{productBean.setSelectedCategory(c)}"
+                                 update=":editCategoryForm"/>
+            </h:column>
+        </h:dataTable>
+    </h:form>
+
+    <!-- Форма редактирования/добавления категории -->
+    <h:form id="editCategoryForm">
+        <h:panelGrid columns="2">
+            <h:outputLabel value="Название:"/>
+            <h:inputText value="#{productBean.selectedCategory.name}"/>
+
+            <h:outputLabel value="Описание:"/>
+            <h:inputText value="#{productBean.selectedCategory.description}"/>
+
+            <h:commandButton value="Сохранить" action="#{productBean.saveCategory}" update="@form, :categoryTableForm, :productTableForm, :brandTableForm"/>
+            <h:commandButton value="Удалить" action="#{productBean.deleteCategory}" update="@form, :categoryTableForm, :productTableForm, :brandTableForm"/>
+        </h:panelGrid>
+    </h:form>
+</h:body>
+</html>
